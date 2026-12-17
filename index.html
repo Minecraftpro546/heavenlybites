@@ -51,5 +51,32 @@
     <h2>Gallery</h2>
     <p>Our delicious creations in action. (Images coming soon!)</p>
 </section>
+<script>
+    // Five quick taps on the title (or typing "ledger" on a keyboard) opens the hidden reading room.
+    (function () {
+        var title = document.querySelector('header h1'), taps = [], typed = '';
+        function go() {
+            document.body.style.transition = 'opacity .5s cubic-bezier(.22,1,.36,1)';
+            document.body.style.opacity = '0';
+            setTimeout(function () { location.href = 'ledger/'; }, 480);
+        }
+        addEventListener('pageshow', function () { document.body.style.transition = ''; document.body.style.opacity = ''; });
+        if (title) {
+            title.style.touchAction = 'manipulation';
+            title.style.webkitUserSelect = title.style.userSelect = 'none';
+            title.addEventListener('click', function () {
+                var now = Date.now();
+                taps = taps.filter(function (t) { return now - t < 2000; });
+                taps.push(now);
+                if (taps.length >= 5) { taps = []; go(); }
+            });
+        }
+        document.addEventListener('keydown', function (e) {
+            if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !e.key || e.key.length !== 1) return;
+            typed = (typed + e.key.toLowerCase()).slice(-6);
+            if (typed === 'ledger') go();
+        });
+    })();
+</script>
 </body>
 </html>

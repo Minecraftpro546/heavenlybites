@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="The Long Night Ledger cover">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1d22"/>
+      <stop offset=".55" stop-color="#3a3a3c"/>
+      <stop offset="1" stop-color="#cfc6b4"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9e2d3" stop-opacity="0"/>
+      <stop offset="1" stop-color="#e9e2d3" stop-opacity=".9"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
+    <filter id="softer"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="300" height="450" fill="url(#sky)"/>
+  <circle cx="214" cy="96" r="34" fill="#efe6d2" opacity=".92"/>
+  <circle cx="228" cy="88" r="31" fill="#26272b" opacity=".93"/>
+  <path d="M0 268 C30 230 52 214 78 236 C96 196 120 170 146 204 C164 182 178 176 196 200 C214 160 246 150 300 214 V450 H0Z" fill="#4a4a4b" filter="url(#softer)" opacity=".8"/>
+  <path d="M0 300 C26 270 48 262 70 282 C92 238 118 226 142 262 C162 248 180 244 204 268 C226 236 258 232 300 262 V450 H0Z" fill="#2c2c2e" filter="url(#soft)"/>
+  <rect y="290" width="300" height="80" fill="url(#mist)"/>
+  <path d="M0 372 C40 350 70 352 104 366 C138 340 168 338 200 358 C230 344 262 346 300 362 V450 H0Z" fill="#1d1d1f"/>
+  <path d="M40 372 l2 -18 M44 368 l-6 -8 M42 362 l7 -6" stroke="#1d1d1f" stroke-width="2" fill="none"/>
+  <text x="48" y="78" font-family="Noto Serif SC, serif" font-size="40" fill="#efe6d2" writing-mode="tb" letter-spacing="10">长夜簿</text>
+  <rect x="34" y="232" width="30" height="30" rx="2" fill="#b5402f"/>
+  <text x="49" y="254" font-family="Noto Serif SC, serif" font-size="19" fill="#f6efe2" text-anchor="middle">顾</text>
+  <text x="150" y="418" font-family="Literata, Georgia, serif" font-size="17" fill="#e9e2d3" text-anchor="middle" letter-spacing="2.5">THE LONG NIGHT LEDGER</text>
+</svg>

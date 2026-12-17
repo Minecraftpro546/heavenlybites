@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Long Night Ledger</title>
+<meta name="description" content="A cultivation webnovel forged from study notes.">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Long Night">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap&text=%E5%90%9B%E5%AD%90%E4%B9%8B%E5%88%83%E6%9D%80%E4%BA%BA%E8%88%8C%E9%9D%92%E7%A0%9A%E5%AE%97%E4%B9%9D%E5%A2%A8%E5%A4%A7%E9%99%86%E9%81%93%E7%97%95%E4%B8%87%E5%8D%B7%E9%98%81%E7%AD%91%E5%9F%BA%E4%B8%B9%E5%AF%92%E9%93%81%E7%9F%BF%E5%BC%B1%E8%82%89%E5%BC%BA%E9%A3%9F%E9%81%97%E5%87%A1%E7%95%8C%E6%96%87%E5%BF%83%E5%B3%B0%E3%80%90%E6%82%9F%E3%80%91%E5%BE%AA%E5%BA%8F%E6%B8%90%E8%BF%9B%E5%8F%A3%E8%9C%9C%E8%85%B9%E5%89%91%E7%BA%B8%E4%B8%8A%E8%B0%88%E5%85%B5%E9%9B%95%E9%BE%99%E6%9C%80%E7%8B%A0%E4%B8%80%E5%88%80%E6%AD%BB%E7%B0%BF%E6%94%BE%E4%B8%8B%E9%AD%94%E5%8F%A4%E4%BA%95%E6%97%A0%E6%B3%A2%E5%AD%97%E5%A4%A9%E4%B9%A6%E7%95%99%E5%BD%B1%E7%9F%B3%E4%BC%97%E9%93%84%E9%87%91%E6%89%A7%E6%B3%95%E5%A0%82%E9%93%B6%E7%AC%A6%E7%BB%93%E9%95%BF%E5%A4%9C%E9%A1%BE%E9%97%AE%E8%B5%B5%E8%A1%A1%E8%8B%8F%E5%85%B0%E5%90%95%E4%B8%89%E5%AE%9D%E7%BB%83%E6%B0%94%E5%85%83%E5%A9%B4%E5%8C%96%E7%A5%9E%E5%90%88%E7%8E%89%E7%AE%80%E8%80%83%E6%A0%B8">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // apply saved reader settings before first paint so there is no flash of the wrong theme
+  try {
+    var s = JSON.parse(localStorage.getItem('lnl:settings') || '{}');
+    var d = document.documentElement;
+    d.dataset.theme = s.theme || 'paper';
+    d.dataset.font = s.font || 'serif';
+    d.dataset.leading = s.leading || 'comfortable';
+    d.dataset.width = s.width || 'medium';
+    // the opening scene plays on a fresh visit to the home page; keep the page dark until it starts
+    var seen = false; try { seen = sessionStorage.getItem('lnl:intro') === '1'; } catch (e) {}
+    if (!location.hash.replace(/^#\/?/, '') && !seen && s.intro !== 'off' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('intro-pending'); ['sky.webp', 'field.webp', 'figure.webp', 'sky-depth.png', 'field-depth.png'].forEach(function (n) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'intro/' + n; document.head.appendChild(l); }); }
+    if (s.size) d.style.setProperty('--read-size', s.size + 'px');
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="app"></div>
+
+<!-- line icons, referenced with <use href="#i-..."> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M3.5 18 8 6l4.5 12M5.2 14h5.6M14 18l3-8 3 8M15 15.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Zm0 0v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1v-4Zm16 0h-3v5h2a1 1 0 0 0 1-1v-4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M18 6v12l-8.5-6L18 6ZM6 6v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="M6 6v12l8.5-6L6 6Zm12 0v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4.5h10v15l-5-3.5-5 3.5v-15Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 5h14v10l-4 4H5V5Zm10 14v-4h4M8.5 9.5h7M8.5 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5-8 8H6.5v-5l8-8ZM4 20.5h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4.5h6M10 4.5v5.5l-3 3.5h10l-3-3.5V4.5M12 13.5v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7.5l4-4 4 4M8.5 10.5H6.5v10h11v-10h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-addhome" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 8.5v7M8.5 12h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // offline support (service workers only run over http/https, not file://)
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
